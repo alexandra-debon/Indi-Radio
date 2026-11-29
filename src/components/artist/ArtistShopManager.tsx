@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { ImageUploader } from "@/components/media/ImageUploader";
 import { toast } from "@/lib/toast";
-import { ShoppingBag, Loader2, Trash2, Plus, Pencil, X, Store } from "lucide-react";
+import { ShoppingBag, Loader2, Trash2, Plus, Pencil, X } from "lucide-react";
 import { SHOP_FORMATS, SHOP_CTA_KINDS, useArtistShopItems, type ShopItem } from "@/components/artist/ArtistShop";
 import { useLang } from "@/lib/i18n";
 import { ARTIST_SPACE_TXT } from "@/components/artist/artist-space-i18n";
@@ -99,25 +99,6 @@ export function ArtistShopManager({ artistId }: { artistId: string }) {
       if (error) throw error;
     },
     onSuccess: invalidate,
-    onError: (e) => toast.error((e as Error).message),
-  });
-
-  const togglePublic = useMutation({
-    mutationFn: async ({ id, in_public_shop }: { id: string; in_public_shop: boolean }) => {
-      const { error } = await supabase
-        .from("artist_shop_items")
-        .update({ in_public_shop } as any)
-        .eq("id", id);
-      if (error) throw error;
-      return in_public_shop;
-    },
-    onSuccess: (on) => {
-      toast.success(
-        on ? T.itemPublicOn : T.itemPublicOff,
-      );
-      invalidate();
-      qc.invalidateQueries({ queryKey: ["global-shop-items"] });
-    },
     onError: (e) => toast.error((e as Error).message),
   });
 
@@ -285,18 +266,6 @@ export function ArtistShopManager({ artistId }: { artistId: string }) {
                 />
                 {T.visible}
               </label>
-              <Button
-                type="button"
-                size="sm"
-                variant={it.in_public_shop ? "default" : "outline"}
-                onClick={() =>
-                  togglePublic.mutate({ id: it.id, in_public_shop: !it.in_public_shop })
-                }
-                className="gap-1.5"
-              >
-                <Store className="size-4" />
-                {it.in_public_shop ? T.inPublicShop : T.putInPublicShop}
-              </Button>
               <Button
                 type="button"
                 variant="ghost"

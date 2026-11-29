@@ -12,7 +12,8 @@ import { TranslatedText } from "@/components/i18n/TranslatedText";
 import { useT, useLang } from "@/lib/i18n";
 import { breadcrumbLd, HOME_CRUMB, SITE_ORIGIN } from "@/lib/seo-breadcrumb";
 import { FollowButton, ArtistEvents, ArtistPosts } from "@/components/artist/ArtistPageSections";
-import { ArtistShop } from "@/components/artist/ArtistShop";
+import { ArtistShop, useArtistShopItems } from "@/components/artist/ArtistShop";
+import { ShopOwnerControls } from "@/components/artist/ShopOwnerControls";
 import { clampDescription } from "@/lib/i18n/seo-meta";
 import { hlFromSearch, ogLocaleTags, withHl } from "@/lib/og-lang";
 import { localizedOgText } from "@/lib/og-lang-head";
@@ -45,6 +46,8 @@ function ArtistSections({
   showPosts: boolean;
 }) {
   const { lang } = useLang();
+  const { data: shopItems = [] } = useArtistShopItems(artistId);
+  showShop = showShop && shopItems.length > 0;
   const hash = useRouterState({ select: (s) => s.location.hash });
   const [isMobile, setIsMobile] = useState(false);
 
@@ -165,7 +168,7 @@ export const Route = createFileRoute("/u/$pseudo/")({
           .order("position", { ascending: true })
           .order("created_at", { ascending: false })
       : { data: null };
-    return { ...data, hasShop: shopEligible, shopImage: artistShopPreviewImage(shopItems ?? [], data.banner_url, data.avatar_url) };
+    return { ...data, hasShop: shopEligible && (shopItems?.length ?? 0) > 0, shopImage: artistShopPreviewImage(shopItems ?? [], data.banner_url, data.avatar_url) };
   },
   head: async ({ params, loaderData, match }) => {
     // Canonical always points at the CURRENT pseudo (the one stored in the
@@ -656,11 +659,15 @@ function UserProfilePage() {
         </section>
       )}
 
+      {isArtistPage && authUser?.id === profile.id && (
+        <ShopOwnerControls userId={profile.id} pseudo={pseudo} enabled={profile.show_shop_section !== false} />
+      )}
+
       <ArtistSections
         artistId={profile.id}
         accent={accent}
         showEvents={isArtistPage && profile.show_events_section !== false}
-        showShop={profile.show_shop_section !== false}
+        showShop={isArtistPage && profile.show_shop_section !== false}
         showPosts={profile.show_posts_section !== false}
       />
 

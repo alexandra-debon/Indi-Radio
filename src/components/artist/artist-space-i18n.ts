@@ -135,7 +135,7 @@ export const ARTIST_SPACE_TXT = {
     editItemAria: "Modifier cet objet",
     confirmDeleteItem: "Supprimer cet objet ?",
     shopFooter:
-      "Le bouton « Mettre en boutique publique InDi » fait apparaître l'objet sur la page Boutique Artistes InDi, visible par tous. Les tags éditoriaux (« Choix de la rédaction », « Découverte InDi »…) sont attribués par l'équipe InDi.",
+      "Ta boutique apparaît uniquement sur ta page artiste, quand elle est ouverte. Les tags éditoriaux (« Choix de la rédaction », « Découverte InDi »…) sont attribués par l'équipe InDi.",
     itemTitleRequired: "Titre obligatoire",
     itemBadUrl: "Lien d'achat invalide",
     itemUpdated: "Objet mis à jour",
@@ -266,7 +266,7 @@ export const ARTIST_SPACE_TXT = {
     editItemAria: "Edit this item",
     confirmDeleteItem: "Delete this item?",
     shopFooter:
-      "The “Add to the public InDi shop” button makes the item appear on the InDi Artists Shop page, visible to everyone. Editorial tags (“Editor's pick”, “InDi discovery”…) are assigned by the InDi team.",
+      "Your shop only appears on your artist page, when it is open. Editorial tags (“Editor's pick”, “InDi discovery”…) are assigned by the InDi team.",
     itemTitleRequired: "Title required",
     itemBadUrl: "Invalid purchase link",
     itemUpdated: "Item updated",

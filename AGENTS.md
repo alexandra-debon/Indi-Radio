@@ -78,3 +78,5 @@ Therefore, the RLS policy is intentionally broad at the row level, while the tri
 - Offline podcast listening lives in `src/lib/offline-audio.ts`: AES-GCM chunks + non-extractable key in IndexedDB only, never Cache Storage or a service worker; in-app episodes are registered in `IN_APP_EPISODES`.
 - Use the standard root-head Plausible initialization as the sole owner of automatic initial and SPA pageviews; keep manual pageview callers inert to avoid double counting, and gate application custom events by consent.
 - Featured magazine issues share one ordered bilingual collection in FeaturedIssue so every issue retains the same presentation.
+
+- Artist shops live only on artist profiles (owner toggles `show_shop_section` via `ShopOwnerControls`); `/boutique` 301-redirects to `/artistes` because the global shop was dropped.
