@@ -1,5 +1,9 @@
 # Tasks
 
+- [x] Ajouter la couverture officielle et présenter MuSic CulTuRe N°1 avant ArT CulTuRe N°1.
+- [x] Créer l’annonce épinglée et vérifier la mention et la notification à Simon Ferrante.
+- [x] Vérifier les deux langues et le rendu sur ordinateur et téléphone sans changer le reste.
+
 - [x] Rétablir l’initialisation standard Plausible sans doubler les visites.
 - [x] Vérifier le suivi puis demander la publication de la correction.
 
