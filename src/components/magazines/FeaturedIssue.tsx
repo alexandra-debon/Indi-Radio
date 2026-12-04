@@ -2,9 +2,10 @@ import cover from "@/assets/indi-art-culture-n01-cover.jpg.asset.json";
 import musicCover from "@/assets/indi-music-culture-n01-cover.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
+import { UNIVERSE_MAGAZINE_URL } from "@/lib/indi-universe";
 import { ShoppingBag } from "lucide-react";
 
-export const SUBSCRIBE_URL = "https://www.indi-art-culture.com/abonnement";
+export const SUBSCRIBE_URL = UNIVERSE_MAGAZINE_URL;
 
 const TXT = {
   fr: {

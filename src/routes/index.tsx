@@ -24,6 +24,7 @@ import { useHashHighlight } from "@/lib/notif-navigate";
 import { useServerFn } from "@tanstack/react-start";
 import { getUserCount } from "@/lib/public-stats.functions";
 import { ogImageForLang } from "@/lib/og-image";
+import { UniverseCard } from "@/components/universe/UniverseLinks";
 
 
 import { useLang, useT } from "@/lib/i18n";
@@ -310,6 +311,9 @@ function LivePage() {
           </div>
         </div>
       </section>
+
+      {/* Appel vers le site principal, sous le lecteur */}
+      <UniverseCard />
 
       {/* Social wall */}
       <div data-tour="social-wall">

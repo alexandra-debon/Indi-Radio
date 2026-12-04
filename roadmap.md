@@ -25,3 +25,5 @@
 - [ ] Relier l’épisode à l’émission radio « UnCuT by InDi » : en attente de la création de l’émission dans Émissions.
 
 - [x] Dédicaces réactivées le 04/12/2026, via le module « Musique à la demande et dédicace » de l’hébergeur radio (pause annulée, ancien formulaire conservé non affiché).
+
+- [x] Appel « Découvrir tout notre univers » dans le menu, le pied de page et l’accueil ; liens généraux du magazine dirigés vers la page des magazines.

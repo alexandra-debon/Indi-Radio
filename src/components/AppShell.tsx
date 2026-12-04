@@ -8,6 +8,7 @@ import { ShareButton } from "@/components/share/ShareButton";
 import { GlobalSearchButton } from "@/components/search/GlobalSearch";
 import { EmailVerificationBanner } from "@/components/EmailVerificationBanner";
 import { MiniPlayer } from "@/components/radio/MiniPlayer";
+import { UniverseFooter, UniverseNavLink } from "@/components/universe/UniverseLinks";
 import { AdminChatWidget, openAdminChat } from "@/components/chat/AdminChatWidget";
 import { AdminChatAdminPanel } from "@/components/chat/AdminChatAdminPanel";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -331,7 +332,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <EmailVerificationBanner />
       <RequirePseudoDialog />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-56 pt-4">{children}</main>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-56 pt-4">{children}<UniverseFooter /></main>
 
       <div
         ref={bottomBarRef}
@@ -464,6 +465,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </div>
                   <div className="mt-2">
                     {NAV.slice(NAV_TOP.length + NAV_EDITORIAL.length).map(renderNavItem)}
+                    <UniverseNavLink onNavigate={() => setOpen(false)} />
                   </div>
                 </>
               );
