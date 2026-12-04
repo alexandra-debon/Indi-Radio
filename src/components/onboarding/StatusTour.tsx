@@ -36,8 +36,8 @@ const LISTENER_STEPS: Step[] = [
     body: "Le mur social de la page d'accueil : publie un mot, une photo ou une vidéo, réponds aux autres et mentionne-les avec @pseudo. La lecture est libre, publier demande juste d'être connecté.",
   },
   {
-    title: "❤️ Likes",
-    body: "Like le titre en cours pour le faire monter dans le Chart des auditeurs.",
+    title: "❤️ Likes & dédicaces",
+    body: "Like le titre en cours pour le faire monter dans le Chart des auditeurs, et envoie une dédicace depuis la page Dédicaces : l'équipe la lit et peut la passer à l'antenne.",
   },
   {
     title: "👤 Ton profil",
@@ -52,7 +52,7 @@ const PENDING_STEPS: (role: string) => Step[] = (role) => [
   },
   {
     title: "✅ En attendant, tout fonctionne",
-    body: "Ton compte est actif comme auditeur : tu peux écouter, publier sur InDi ReZo, commenter et liker. Rien n'est bloqué.",
+    body: "Ton compte est actif comme auditeur : tu peux écouter, publier sur InDi ReZo, commenter, liker et envoyer des dédicaces. Rien n'est bloqué.",
   },
   {
     title: "🎁 Ce qui se débloque une fois certifié",

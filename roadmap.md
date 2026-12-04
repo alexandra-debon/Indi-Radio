@@ -24,5 +24,4 @@
 - [x] Ajouter le podcast « UnCuT by InDi » épisode 01 (lecteur, hors ligne, compteur /e/2/, SEO, fiche épisode).
 - [ ] Relier l’épisode à l’émission radio « UnCuT by InDi » : en attente de la création de l’émission dans Émissions.
 
-- [x] Dédicaces en pause depuis le 04/12/2026 (menu, textes, badges, sitemap, redirection 302 vers l’accueil).
-- [ ] Réactiver les dédicaces plus tard : en attente de la décision de l’équipe (page, tables et données conservées).
+- [x] Dédicaces réactivées le 04/12/2026, via le module « Musique à la demande et dédicace » de l’hébergeur radio (pause annulée, ancien formulaire conservé non affiché).

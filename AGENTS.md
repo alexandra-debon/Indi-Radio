@@ -81,4 +81,4 @@ Therefore, the RLS policy is intentionally broad at the row level, while the tri
 
 - Artist shops live only on artist profiles (owner toggles `show_shop_section` via `ShopOwnerControls`); `/boutique` 301-redirects to `/artistes` because the global shop was dropped.
 - In-app podcast episodes set `showTitle` when their display title carries a guest; show↔podcast matching goes through `episodeShowTitle()`, and each show has its own Featured component and `statsShowId`.
-- Dedications are paused since 2026-12-04 (not deleted): `src/lib/paused-features.ts` drives the 302 redirects to `/` and hides the dedication badges; keep `src/routes/dedicaces.tsx`, tables and data, and re-add the menu, sitemap, llms.txt, manifest and SEO-script entries when reactivating.
+- Dedications (reactivated 2026-12-04) go through the radio host's Streaming Center request widget: `StreamingCenterRequestWidget` injects the markup from `src/lib/streaming-center-widget.ts` and recreates the script tag on every mount, client-only, because the Vue widget mounts once per script load; `LegacyDedicationForm`, the `requests` table and the admin tab stay, unused by the page.

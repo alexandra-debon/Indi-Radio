@@ -22,7 +22,7 @@ export const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/redak-village", changefreq: "daily", priority: "0.8" },
   { path: "/top", changefreq: "daily", priority: "0.6" },
   { path: "/top-users", changefreq: "daily", priority: "0.5" },
-  // /dedicaces : en pause depuis le 04/12/2026 (redirection 302), à remettre à la réactivation.
+  { path: "/dedicaces", changefreq: "weekly", priority: "0.5" },
   { path: "/about", changefreq: "yearly", priority: "0.5" },
   { path: "/newsletter", changefreq: "yearly", priority: "0.4" },
   { path: "/soumission-artistes", changefreq: "monthly", priority: "0.6" },

@@ -44,8 +44,8 @@ export function EmailVerificationBanner() {
         <div className="flex items-start gap-2">
           <MailWarning className="mt-0.5 size-4 shrink-0" />
           <p>
-            <strong>Vérifie ton adresse email</strong> pour publier, liker
-            et commenter. Un lien de confirmation t'a été
+            <strong>Vérifie ton adresse email</strong> pour publier, liker,
+            commenter et envoyer des dédicaces. Un lien de confirmation t'a été
             envoyé à <span className="underline">{session.user.email}</span>.
           </p>
         </div>

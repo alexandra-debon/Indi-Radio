@@ -13,7 +13,7 @@ const EN_TAGLINE = "24/7 independent music";
 
 const ROUTES = [
   "/", "/actus", "/emissions", "/chart", "/podcasts", "/chroniques",
-  "/magazines", "/artistes", "/clips", "/top", "/top-users",
+  "/magazines", "/artistes", "/clips", "/top", "/top-users", "/dedicaces",
   "/about", "/newsletter", "/soumission-artistes", "/contact",
   "/privacy", "/terms", "/moderation", "/coups-de-coeur",
 ];

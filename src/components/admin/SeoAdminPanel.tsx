@@ -113,6 +113,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/top-users": "Top utilisateurs",
   "/artistes": "Galerie artistes",
   "/coups-de-coeur": "Coups de cœur",
+  "/dedicaces": "Dédicaces",
   "/contact": "Contact",
   "/soumission-artistes": "Soumission artistes",
   "/newsletter": "Newsletter",

@@ -1,4 +1,3 @@
-import { isAchievementVisible } from "@/lib/paused-features";
 import { createFileRoute, Link, notFound, redirect, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
@@ -347,7 +346,7 @@ type AchievementDef = {
   unique_days?: boolean;
 };
 
-const ALL_ACHIEVEMENTS: AchievementDef[] = [
+const ACHIEVEMENTS: AchievementDef[] = [
   { key: "post_1", action: "post", threshold: 1, icon: FileText },
   { key: "post_10", action: "post", threshold: 10, icon: FileText },
   { key: "post_50", action: "post", threshold: 50, icon: FileText },
@@ -361,8 +360,6 @@ const ALL_ACHIEVEMENTS: AchievementDef[] = [
   { key: "presence_7", action: "presence", threshold: 7, icon: CalendarCheck, unique_days: true },
   { key: "presence_30", action: "presence", threshold: 30, icon: CalendarCheck, unique_days: true },
 ];
-// Badges des fonctions en pause masqués (voir src/lib/paused-features.ts).
-const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter((a) => isAchievementVisible(a.key));
 
 async function fetchAchievements(userId: string) {
   const { data } = await supabase

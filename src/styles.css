@@ -315,3 +315,35 @@
   font-weight: 800;
   text-shadow: 0 0 10px oklch(0.87 0.18 90 / 0.55);
 }
+
+/* Module de demande de l'hébergeur radio (page Dédicaces) : sa fenêtre est prévue pour une page
+   sans défilement ; on la fixe à l'écran pour qu'elle reste visible où que l'on soit dans la liste. */
+.sc-request-host .sc-track-request-widget .modal-mask {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow-y: auto;
+}
+.sc-request-host .sc-track-request-widget .modal-container {
+  max-width: 28rem;
+  min-width: min(90vw, 20rem);
+  border: 1px solid #e9d135;
+}
+.sc-request-host .sc-track-request-widget .feedback input,
+.sc-request-host .sc-track-request-widget .feedback textarea {
+  font-size: 16px;
+  padding: 0.5rem;
+  border: 1px solid #e9d135;
+  border-radius: 0.25rem;
+  background: #1b1b13;
+  color: #e6df1e;
+}
+.sc-request-host .sc-track-request-widget .act_search input {
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #e9d135;
+  border-radius: 0.25rem;
+  background: #1b1b13;
+  color: #e6df1e;
+}

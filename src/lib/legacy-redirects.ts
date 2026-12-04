@@ -1,13 +1,6 @@
 // Map of legacy URLs → current canonical paths (301 redirects).
 // Add entries here as old links are discovered. Keys are lowercased
 // pathnames WITHOUT trailing slash and WITHOUT query string.
-import { DEDICATIONS_PAUSED } from "./paused-features";
-
-/** Redirections temporaires (302) : pages en pause qui reviendront. */
-export const TEMPORARY_REDIRECTS: Record<string, string> = DEDICATIONS_PAUSED
-  ? { "/dedicaces": "/", "/dedicace": "/", "/dedication": "/", "/dedications": "/" }
-  : {};
-
 export const LEGACY_REDIRECTS: Record<string, string> = {
   "/index": "/",
   "/index.html": "/",
@@ -100,18 +93,10 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
  * otherwise null. Strips trailing slash and lowercases before lookup.
  */
 export function resolveLegacyRedirect(pathname: string): string | null {
-  return resolveRedirect(pathname)?.target ?? null;
-}
-
-/** Cible et code HTTP : 302 pour une page en pause, 301 pour une ancienne adresse. */
-export function resolveRedirect(pathname: string): { target: string; statusCode: 301 | 302 } | null {
   if (!pathname) return null;
   // Normalize
   let key = pathname.toLowerCase();
   if (key.length > 1 && key.endsWith("/")) key = key.slice(0, -1);
 
-  const temporary = TEMPORARY_REDIRECTS[key];
-  if (temporary) return { target: temporary, statusCode: 302 };
-  const permanent = LEGACY_REDIRECTS[key];
-  return permanent ? { target: permanent, statusCode: 301 } : null;
+  return LEGACY_REDIRECTS[key] ?? null;
 }

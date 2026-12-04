@@ -23,6 +23,7 @@
   ],
   "shortcuts": [
     { "name": "En direct", "short_name": "Live", "url": "/", "icons": [{ "src": "/icons/icon-192.png?v=20260823-logo2", "sizes": "192x192" }] },
-    { "name": "Podcasts", "short_name": "Podcasts", "url": "/podcasts", "icons": [{ "src": "/icons/icon-192.png?v=20260823-logo2", "sizes": "192x192" }] }
+    { "name": "Podcasts", "short_name": "Podcasts", "url": "/podcasts", "icons": [{ "src": "/icons/icon-192.png?v=20260823-logo2", "sizes": "192x192" }] },
+    { "name": "Dédicaces", "short_name": "Dédicaces", "url": "/dedicaces", "icons": [{ "src": "/icons/icon-192.png?v=20260823-logo2", "sizes": "192x192" }] }
   ]
 }

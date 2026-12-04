@@ -4,7 +4,7 @@
 
 Indi Radio est un magazine interactif et un hub communautaire dédié à la
 musique indépendante. Écoute sans compte ; crée un compte pour liker, voter,
-commenter et poster sur le mur.
+commenter, poster sur le mur et envoyer des dédicaces.
 
 ## Pages
 
@@ -13,5 +13,6 @@ commenter et poster sur le mur.
 - [Émissions](/emissions): Émissions, chroniques et animateurs d'Indi Radio.
 - [Podcasts](/podcasts): Bibliothèque de podcasts, épisodes, notes et commentaires.
 - [Chart](/chart): Classement des morceaux plébiscités par les auditeurs.
+- [Dédicaces](/dedicaces): Envoyer une dédicace en direct à l'antenne.
 - [Newsletter](/newsletter): S'inscrire pour recevoir les infos.
 - [À propos](/about): À propos d'InDi ArT CulTuRe et de sa radio.

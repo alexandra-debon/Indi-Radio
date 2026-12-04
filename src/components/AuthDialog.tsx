@@ -190,7 +190,7 @@ export function AuthDialog() {
           <DialogDescription>
             {view === "forgot"
               ? "Entre ton email pour recevoir un lien de réinitialisation."
-              : "Connecte-toi pour poster sur le mur, liker et gagner des points."}
+              : "Connecte-toi pour poster sur le mur, liker, dédicacer et gagner des points."}
           </DialogDescription>
         </DialogHeader>
         {view === "forgot" ? (

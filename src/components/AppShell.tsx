@@ -71,8 +71,7 @@ const NAV: NavItem[] = [
   { to: "/chart", key: "nav.chart", icon: BarChart3, seo: "Top 25 titres — Radio musique indé" },
   { to: "/top-users", key: "nav.topUsers", icon: Trophy, seo: "Réseau social musique — Top membres" },
   { to: "/top", key: "nav.top", icon: Star, seo: "Top podcasts & chroniques — Radio musique indépendante" },
-  // Dédicaces en pause depuis le 04/12/2026 (voir src/lib/paused-features.ts) ; à remettre ici à la réactivation :
-  // { to: "/dedicaces", key: "nav.dedications", icon: Send, seo: "Dédicaces sur la Radio sans pub InDi RaDio" },
+  { to: "/dedicaces", key: "nav.dedications", icon: Send, seo: "Dédicaces sur la Radio sans pub InDi RaDio" },
   { to: "/soumission-artistes", key: "nav.submissions", icon: Mic, seo: "Soumission artistes — Radio gratuite musique indépendante" },
   { to: "/about", key: "nav.about", icon: Info, seo: "À propos — Radio musique indé sans pub, Réseau social musique" },
   { to: "/contact", key: "nav.contact", icon: Mail, seo: "Contacter InDi RaDio — Radio musique indépendante" },
