@@ -73,7 +73,7 @@ export const STATIC_SEO: Record<string, SeoBundle> = {
   },
   "/dedicaces": {
     fr: { title: "Dédicaces — Radio 24/7 de la musique indépendante InDi RaDio", description: "Envoie une dédicace à l'antenne d'InDi RaDio, la radio 24/7 de la musique indépendante, sans pub." },
-    en: { title: "Shout-outs — 24/7 Independent Music Radio InDi RaDio", description: "Send a shout-out to be played on InDi RaDio, the 24/7 independent music radio ad-free." },
+    en: { title: "Dedications & Music on Demand — 24/7 Independent Music Radio InDi RaDio", description: "Pick a track and send your dedication on air on InDi RaDio, the ad-free 24/7 independent music radio." },
   },
   "/contact": {
     fr: { title: "Contact — Radio 24/7 de la musique indépendante InDi RaDio", description: "Contacte l'équipe InDi RaDio, la radio 24/7 de la musique indépendante, sans pub, et InDi ArT CulTuRe." },

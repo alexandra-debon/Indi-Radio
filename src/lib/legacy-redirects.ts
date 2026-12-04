@@ -84,8 +84,9 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/inscription": "/auth",
 
   "/dedicace": "/dedicaces",
-  "/dedication": "/dedicaces",
-  "/dedications": "/dedicaces",
+  // Adresses anglaises : elles ouvrent la page en anglais, module de l'hébergeur compris.
+  "/dedication": "/dedicaces?hl=en",
+  "/dedications": "/dedicaces?hl=en",
 };
 
 /**
@@ -99,4 +100,11 @@ export function resolveLegacyRedirect(pathname: string): string | null {
   if (key.length > 1 && key.endsWith("/")) key = key.slice(0, -1);
 
   return LEGACY_REDIRECTS[key] ?? null;
+}
+
+/** Adresse complète de redirection : conserve les paramètres d'origine, même si la cible en porte déjà. */
+export function legacyRedirectHref(target: string, searchStr: string): string {
+  const extra = searchStr.replace(/^\?/, "");
+  if (!extra) return target;
+  return target + (target.includes("?") ? "&" : "?") + extra;
 }

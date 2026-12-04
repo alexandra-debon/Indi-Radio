@@ -1,14 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { resolveLegacyRedirect } from "../legacy-redirects";
+import { legacyRedirectHref, resolveLegacyRedirect } from "../legacy-redirects";
 import { STATIC_ENTRIES } from "../sitemap-entries";
 import { requestWidgetHtml } from "../streaming-center-widget";
 
 describe("dedications are back since 4 December 2026, through the radio host's request module", () => {
   it("serves the page itself and sends its old addresses to it permanently", () => {
     expect(resolveLegacyRedirect("/dedicaces")).toBeNull();
-    for (const path of ["/dedicace", "/dedication", "/dedications"]) {
-      expect(resolveLegacyRedirect(path)).toBe("/dedicaces");
+    expect(resolveLegacyRedirect("/dedicace")).toBe("/dedicaces");
+  });
+  it("opens the page in English from its English addresses, keeping the visitor's other parameters", () => {
+    for (const path of ["/dedication", "/dedications"]) {
+      expect(resolveLegacyRedirect(path)).toBe("/dedicaces?hl=en");
     }
+    expect(legacyRedirectHref("/dedicaces?hl=en", "")).toBe("/dedicaces?hl=en");
+    expect(legacyRedirectHref("/dedicaces?hl=en", "?utm_source=x")).toBe("/dedicaces?hl=en&utm_source=x");
+    expect(legacyRedirectHref("/dedicaces", "?hl=en")).toBe("/dedicaces?hl=en");
   });
   it("lists the page in the sitemap", () => {
     expect(STATIC_ENTRIES.some((e) => e.path === "/dedicaces")).toBe(true);
