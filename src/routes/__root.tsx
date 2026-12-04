@@ -33,7 +33,7 @@ import { StatusTour } from "@/components/onboarding/StatusTour";
 import { ArtistTour } from "@/components/onboarding/ArtistTour";
 import { CookieConsent } from "@/components/CookieConsent";
 import { redirect } from "@tanstack/react-router";
-import { resolveLegacyRedirect } from "@/lib/legacy-redirects";
+import { resolveRedirect } from "@/lib/legacy-redirects";
 
 function NotFoundComponent() {
   const attempted =
@@ -177,11 +177,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   },
 
   beforeLoad: ({ location }) => {
-    const target = resolveLegacyRedirect(location.pathname);
-    if (target && target !== location.pathname) {
+    const found = resolveRedirect(location.pathname);
+    if (found && found.target !== location.pathname) {
       throw redirect({
-        href: target + (location.searchStr || ""),
-        statusCode: 301,
+        href: found.target + (location.searchStr || ""),
+        statusCode: found.statusCode,
       });
     }
     return {};

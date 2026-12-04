@@ -23,3 +23,6 @@
 - [x] Vérifier les métadonnées FR/EN et la photo accessible d’une boutique réelle (aucun produit visible actuellement ; sélection produit couverte par tests).
 - [x] Ajouter le podcast « UnCuT by InDi » épisode 01 (lecteur, hors ligne, compteur /e/2/, SEO, fiche épisode).
 - [ ] Relier l’épisode à l’émission radio « UnCuT by InDi » : en attente de la création de l’émission dans Émissions.
+
+- [x] Dédicaces en pause depuis le 04/12/2026 (menu, textes, badges, sitemap, redirection 302 vers l’accueil).
+- [ ] Réactiver les dédicaces plus tard : en attente de la décision de l’équipe (page, tables et données conservées).

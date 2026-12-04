@@ -21,7 +21,7 @@ const BASE = process.env.BASE_URL || "http://localhost:8080";
 
 const ROUTES = [
   "/", "/about", "/actus", "/podcasts", "/emissions", "/chroniques",
-  "/magazines", "/clips", "/chart", "/top", "/top-users", "/dedicaces",
+  "/magazines", "/clips", "/chart", "/top", "/top-users",
   "/contact", "/soumission-artistes", "/newsletter", "/privacy", "/terms",
   "/auth", "/reset-password",
 ];

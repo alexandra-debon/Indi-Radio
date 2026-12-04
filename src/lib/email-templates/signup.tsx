@@ -54,7 +54,6 @@ export const SignupEmail = ({
         <Text style={list}>
           • Écouter le live et participer au mur social<br />
           • Liker, commenter et voter dans les charts<br />
-          • Envoyer des dédicaces à l'antenne<br />
           • Gagner des points de présence et monter en niveau
         </Text>
         <Text style={text}>

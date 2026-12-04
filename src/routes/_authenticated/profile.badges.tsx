@@ -1,3 +1,4 @@
+import { isAchievementVisible } from "@/lib/paused-features";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -29,7 +30,7 @@ type Achievement = {
   unique_days?: boolean;
 };
 
-const ACHIEVEMENTS: Achievement[] = [
+const ALL_ACHIEVEMENTS: Achievement[] = [
   { key: "post_1", label: "Première publication", description: "", action: "post", threshold: 1, icon: FileText },
   { key: "post_10", label: "", description: "", action: "post", threshold: 10, icon: FileText },
   { key: "post_50", label: "", description: "", action: "post", threshold: 50, icon: FileText },
@@ -43,6 +44,8 @@ const ACHIEVEMENTS: Achievement[] = [
   { key: "presence_7", label: "", description: "", action: "presence", threshold: 7, icon: CalendarCheck, unique_days: true },
   { key: "presence_30", label: "", description: "", action: "presence", threshold: 30, icon: CalendarCheck, unique_days: true },
 ];
+// Badges des fonctions en pause masqués (voir src/lib/paused-features.ts).
+const ACHIEVEMENTS = ALL_ACHIEVEMENTS.filter((a) => isAchievementVisible(a.key));
 
 function BadgesPage() {
   const { profile, session } = useAuth();

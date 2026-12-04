@@ -28,7 +28,6 @@ const ROUTES = [
   "/chart",
   "/top",
   "/top-users",
-  "/dedicaces",
   "/contact",
   "/soumission-artistes",
   "/newsletter",
