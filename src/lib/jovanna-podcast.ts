@@ -1,6 +1,8 @@
 export type PodcastEpisode = {
   slug: string;
   title: string;
+  /** Titre de l'émission radio d'origine, quand le titre affiché porte aussi l'invité. */
+  showTitle?: string;
   host: string;
   episode: number;
   publishedAt: string;
@@ -62,6 +64,24 @@ export const JOVANNA_EPISODE = {
   ],
 } as const satisfies PodcastEpisode;
 
+export const UNCUT_EPISODE = {
+  slug: "uncut-by-indi-01",
+  title: "UnCuT by InDi – Ép. 01 – If After Midnight",
+  showTitle: "UnCuT by InDi",
+  host: "Melody Alex. Patrick",
+  episode: 1,
+  publishedAt: "2026-11-26",
+  durationSeconds: 1841,
+  audioUrl:
+    "https://indi-radio.indi-art-culture.com:2170/media/podcasts/Server_1/uncut-by-indi-melody-alex-patrick/If-After-Midnight-Interview-Radio-256k.mp3",
+  audioType: "audio/mpeg",
+  statsShowId: "2",
+  listeningUrls: {
+    fr: "https://www.radio.indi-art-culture.com/podcasts",
+    en: "https://www.radio.indi-art-culture.com/podcasts?hl=en",
+  },
+} as const satisfies PodcastEpisode;
+
 export const JOVANNA_EPISODE_2_PREVIEW = {
   slug: "cetait-mieux-demain-02",
   title: "C’était mieux demain",
@@ -73,7 +93,7 @@ export const JOVANNA_EPISODE_2_PREVIEW = {
 export const PODCAST_EPISODE_PREVIEWS: readonly PodcastEpisodePreview[] = [JOVANNA_EPISODE_2_PREVIEW];
 
 /** Registre des épisodes intégrés : ajouter les prochains épisodes ici. */
-export const IN_APP_EPISODES: readonly PodcastEpisode[] = [JOVANNA_EPISODE];
+export const IN_APP_EPISODES: readonly PodcastEpisode[] = [JOVANNA_EPISODE, UNCUT_EPISODE];
 
 export function findInAppEpisode(slug: string) {
   return IN_APP_EPISODES.find((e) => e.slug === slug);
@@ -96,6 +116,15 @@ export function podcastListenCountUrl(episode: PodcastEpisode) {
   return `https://podcast-indi-art-culture.netlify.app/compteur.json?audio=${encodeURIComponent(episode.audioUrl)}`;
 }
 
+export function uncutListeningUrl(lang: string) {
+  return lang === "en" ? UNCUT_EPISODE.listeningUrls.en : UNCUT_EPISODE.listeningUrls.fr;
+}
+
+/** Titre de l'émission d'un épisode, pour le relier à son émission radio. */
+export function episodeShowTitle(episode: Pick<PodcastEpisode, "title" | "showTitle">) {
+  return episode.showTitle ?? episode.title;
+}
+
 export function jovannaListeningUrl(lang: string) {
   return lang === "en" ? JOVANNA_EPISODE.listeningUrls.en : JOVANNA_EPISODE.listeningUrls.fr;
 }
@@ -108,7 +137,7 @@ export function showKey(title: string) {
 /** Épisodes podcast intégrés issus d'une émission radio (même titre). */
 export function inAppEpisodesForShow(showTitle: string) {
   const k = showKey(showTitle);
-  return IN_APP_EPISODES.filter((e) => showKey(e.title) === k).sort((a, b) => b.episode - a.episode);
+  return IN_APP_EPISODES.filter((e) => showKey(episodeShowTitle(e)) === k).sort((a, b) => b.episode - a.episode);
 }
 
 /** Annonces d'épisodes à venir associées à une émission radio. */

@@ -16,7 +16,33 @@ import { FeaturedJovannaPodcast } from "@/components/FeaturedJovannaPodcast";
 import { OfflineEpisodesList } from "@/components/podcast/OfflineEpisodesList";
 import { UpcomingJovannaPodcast } from "@/components/podcast/UpcomingJovannaPodcast";
 import jovannaCover from "@/assets/jovanna-episode-01-cover.jpg.asset.json";
-import { JOVANNA_EPISODE, jovannaListeningUrl } from "@/lib/jovanna-podcast";
+import { JOVANNA_EPISODE, jovannaListeningUrl, UNCUT_EPISODE, uncutListeningUrl } from "@/lib/jovanna-podcast";
+import { FeaturedUncutPodcast, UNCUT_TXT } from "@/components/FeaturedUncutPodcast";
+import uncutCover from "@/assets/uncut-by-indi.jpeg.asset.json";
+
+function uncutEpisodeLd(lang: string) {
+  const en = lang === "en";
+  const url = uncutListeningUrl(lang);
+  const t = UNCUT_TXT[en ? "en" : "fr"];
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "PodcastEpisode",
+      name: `${t.title} | InDi RaDio`,
+      episodeNumber: UNCUT_EPISODE.episode,
+      datePublished: UNCUT_EPISODE.publishedAt,
+      timeRequired: `PT${Math.floor(UNCUT_EPISODE.durationSeconds / 60)}M${UNCUT_EPISODE.durationSeconds % 60}S`,
+      inLanguage: "fr",
+      url,
+      image: `${SITE_ORIGIN}${uncutCover.url}`,
+      description: t.description,
+      actor: { "@type": "Person", name: UNCUT_EPISODE.host },
+      potentialAction: { "@type": "ListenAction", target: url },
+      partOfSeries: { "@type": "PodcastSeries", name: UNCUT_EPISODE.showTitle, url, publisher: { "@type": "Organization", name: "InDi RaDio" } },
+    }),
+  };
+}
 
 function jovannaEpisodeLd(lang: string) {
   const en = lang === "en";
@@ -51,7 +77,7 @@ export const Route = createFileRoute("/podcasts")({
     meta: await localizedStaticMeta("/podcasts", match.search, [
       { title: "InDi RaDio - Podcasts et émissions - Radio 100% musique indé sans pub" },
       { name: "description", content: "Écoute les podcasts d'InDi RaDio : interviews, émissions et chroniques d'artistes indépendants sur la radio 24/7 de la musique indépendante." },
-      { name: "keywords", content: "C'était mieux demain, Jovanna, podcast Jovanna, radio musique indépendante, podcasts indépendants, interviews artistes indépendants, radio sans pub, InDi RaDio" },
+      { name: "keywords", content: "C'était mieux demain, Jovanna, podcast Jovanna, UnCuT by InDi, Melody Alex. Patrick, If After Midnight, radio musique indépendante, podcasts indépendants, interviews artistes indépendants, radio sans pub, InDi RaDio" },
       { property: "og:title", content: "InDi RaDio - Podcasts et émissions - Radio 100% musique indé sans pub" },
       { property: "og:description", content: "Écoute les podcasts d'InDi RaDio : interviews, émissions et chroniques d'artistes indépendants sur la radio 24/7 de la musique indépendante." },
       { property: "og:url", content: "https://www.radio.indi-art-culture.com/podcasts" },
@@ -71,6 +97,7 @@ export const Route = createFileRoute("/podcasts")({
         { name: "Podcasts", url: `${SITE_ORIGIN}/podcasts` },
       ]),
       jovannaEpisodeLd((match.search as { hl?: string } | undefined)?.hl === "en" ? "en" : "fr"),
+      uncutEpisodeLd((match.search as { hl?: string } | undefined)?.hl === "en" ? "en" : "fr"),
     ],
   }),
   component: PodcastsPage,
@@ -116,6 +143,7 @@ function PodcastsPage() {
       <h1 className="section-title">{t("page.podcasts.title")}</h1>
       <UpcomingJovannaPodcast />
       <FeaturedJovannaPodcast />
+      <FeaturedUncutPodcast />
       <OfflineEpisodesList />
       <div className="grid grid-cols-2 gap-3">
         {podcasts.map((p) => (

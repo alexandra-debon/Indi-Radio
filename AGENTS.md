@@ -80,3 +80,4 @@ Therefore, the RLS policy is intentionally broad at the row level, while the tri
 - Featured magazine issues share one ordered bilingual collection in FeaturedIssue so every issue retains the same presentation.
 
 - Artist shops live only on artist profiles (owner toggles `show_shop_section` via `ShopOwnerControls`); `/boutique` 301-redirects to `/artistes` because the global shop was dropped.
+- In-app podcast episodes set `showTitle` when their display title carries a guest; show↔podcast matching goes through `episodeShowTitle()`, and each show has its own Featured component and `statsShowId`.

@@ -22,7 +22,7 @@ export function ShowPodcastEpisodes({ showTitle }: { showTitle: string }) {
         >
           <Headphones className="size-5 shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-bold">{ep.title} — {t("page.shows.episodeN")} {String(ep.episode).padStart(2, "0")}</div>
+            <div className="truncate text-sm font-bold">{ep.showTitle ? ep.title : `${ep.title} — ${t("page.shows.episodeN")} ${String(ep.episode).padStart(2, "0")}`}</div>
             <div className="text-xs text-muted-foreground">{ep.host} · {Math.round(ep.durationSeconds / 60)} min</div>
           </div>
           <span className="text-xs font-semibold text-primary">{t("page.shows.listen")} →</span>

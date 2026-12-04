@@ -21,3 +21,5 @@
 - [x] Optimiser les titres et descriptions FR/EN des boutiques artistes pour l’achat direct.
 - [x] Utiliser une miniature Facebook propre à chaque boutique.
 - [x] Vérifier les métadonnées FR/EN et la photo accessible d’une boutique réelle (aucun produit visible actuellement ; sélection produit couverte par tests).
+- [x] Ajouter le podcast « UnCuT by InDi » épisode 01 (lecteur, hors ligne, compteur /e/2/, SEO, fiche épisode).
+- [ ] Relier l’épisode à l’émission radio « UnCuT by InDi » : en attente de la création de l’émission dans Émissions.
